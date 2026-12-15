@@ -4,7 +4,9 @@
 
 [general]
 name=NDVI and EVI Index Calculator
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.8
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=This plugin calculates NDVI and EVI index from Sentinel 2 B02, B04 and B08 Bands.
 version=0.5
 author=Emir Memic

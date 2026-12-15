@@ -43,8 +43,7 @@ from datetime import datetime
 from qgis.PyQt.QtWidgets import QMessageBox
 
 from difflib import SequenceMatcher
-from PyQt5.QtWidgets import *
-#from PyQt5 import QtWidgets
+from qgis.PyQt.QtWidgets import QAbstractItemView, QFileDialog
 
 from qgis.PyQt.QtWidgets import QProgressBar
 from qgis.PyQt.QtCore import *
@@ -66,7 +65,7 @@ class NDVIandEVIindexCalculator:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
+        locale = (QSettings().value('locale/userLocale') or 'en')[0:2]
         locale_path = os.path.join(
             self.plugin_dir,
             'i18n',
@@ -282,7 +281,7 @@ class NDVIandEVIindexCalculator:
         if int(countListWidget) != int(countListWidget_3): # and self.dlg.checkBox.isChecked():
             
             newListWidget3List = []
-            self.dlg.listWidget.setSelectionMode(QAbstractItemView.ExtendedSelection)
+            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
             self.dlg.listWidget.selectAll()
 
             for selectedImage in self.dlg.listWidget.selectedItems():
@@ -302,7 +301,7 @@ class NDVIandEVIindexCalculator:
             print ('newListWidget3List', newListWidget3List)
             self.dlg.listWidget_3.clear()
             self.dlg.listWidget_3.addItems(newListWidget3List)    
-            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SingleSelection)
+            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
             
         self.dlg.listWidget.setCurrentRow(0)
         self.dlg.listWidget_2.setCurrentRow(0)
@@ -329,10 +328,10 @@ class NDVIandEVIindexCalculator:
                 print ('path seams ok')
 
             try:
-                os.mkdir(mePath + '\ProcessedOutputs')
+                os.mkdir(os.path.join(mePath, 'ProcessedOutputs'))
             except:
                 print ('dir exist')
-            setPathMe = mePath + '\ProcessedOutputs'
+            setPathMe = os.path.join(mePath, 'ProcessedOutputs')
             self.dlg.lineEdit.setText(setPathMe)
             print ('setPathMe input image', setPathMe)            
         except:
@@ -349,7 +348,7 @@ class NDVIandEVIindexCalculator:
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and
@@ -397,11 +396,11 @@ class NDVIandEVIindexCalculator:
         print ('selected dir', selectWorkingDir)
         
         try:
-            os.mkdir(selectWorkingDir + '\ProcessedOutputs')
+            os.mkdir(os.path.join(selectWorkingDir, 'ProcessedOutputs'))
         except:
             print ('dir exist')
             
-        selectWorkingDir = selectWorkingDir + '\ProcessedOutputs'
+        selectWorkingDir = os.path.join(selectWorkingDir, 'ProcessedOutputs')
         selectWorkingDir = os.path.normpath(selectWorkingDir)
         self.dlg.lineEdit.setText(selectWorkingDir)
 
@@ -418,7 +417,7 @@ class NDVIandEVIindexCalculator:
             # mePath = os.path.normpath(mePath)
             # mePath = os.path.dirname(os.path.dirname(mePath))
             # print ('mePath', mePath)
-            self.dlg.listWidget.setSelectionMode(QAbstractItemView.ExtendedSelection)
+            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
             self.dlg.listWidget.selectAll()
             counterMe = 0 
             for selectedImage in self.dlg.listWidget.selectedItems():
@@ -430,7 +429,7 @@ class NDVIandEVIindexCalculator:
                     counterMeUse = counterMe
             counterMeUse = counterMeUse - 1
             print ('index to use:', counterMe) 
-            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SingleSelection)
+            self.dlg.listWidget.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
 
             self.dlg.listWidget.clearSelection()
             self.dlg.listWidget.setCurrentRow(counterMeUse)
@@ -558,7 +557,7 @@ class NDVIandEVIindexCalculator:
             entries.append( ras2 )
             
             output = '{}/ndvi_{}.tiff'.format(myfilepath, dateName)
-            calc = QgsRasterCalculator( '("ras1@1" -  "ras2@2") / ("ras1@1" + "ras2@2" )', output, 'GTiff', lyr0.extent(), lyr0.width(), lyr0.height(), entries )
+            calc = QgsRasterCalculator( '("ras1@1" -  "ras2@2") / ("ras1@1" + "ras2@2" )', output, 'GTiff', lyr0.extent(), lyr0.width(), lyr0.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             
             iface.addRasterLayer(output)               
@@ -683,7 +682,7 @@ class NDVIandEVIindexCalculator:
             entries.append( ras3 )
             
             output = '{}/evi_{}.tiff'.format(myfilepath, dateName)
-            calc = QgsRasterCalculator('2.5* ((("ras1@1") -  ("ras2@2")) / (("ras1@1" + (6.0 * "ras2@2") - (7.5 * "ras3@3")) + 1.0))', output, 'GTiff', lyr0.extent(), lyr0.width(), lyr0.height(), entries )
+            calc = QgsRasterCalculator('2.5* ((("ras1@1") -  ("ras2@2")) / (("ras1@1" + (6.0 * "ras2@2") - (7.5 * "ras3@3")) + 1.0))', output, 'GTiff', lyr0.extent(), lyr0.width(), lyr0.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             
             iface.addRasterLayer(output)               
