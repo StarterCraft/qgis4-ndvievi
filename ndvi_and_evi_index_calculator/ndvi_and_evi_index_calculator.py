@@ -110,7 +110,8 @@ class NDVIandEVIindexCalculator:
         add_to_toolbar=True,
         status_tip=None,
         whats_this=None,
-        parent=None):
+        parent=None,
+        object_name=None):
         """Add a toolbar icon to the toolbar.
 
         :param icon_path: Path to the icon for this action. Can be a resource
@@ -145,6 +146,10 @@ class NDVIandEVIindexCalculator:
         :param whats_this: Optional text to show in the status bar when the
             mouse pointer hovers over the action.
 
+        :param object_name: Unique objectName for the action. Defaults
+            to a name derived from the plugin class name.
+        :type object_name: str
+
         :returns: The action that was created. Note that the action is also
             added to self.actions list.
         :rtype: QAction
@@ -152,6 +157,10 @@ class NDVIandEVIindexCalculator:
 
         icon = QIcon(icon_path)
         action = QAction(icon, text, parent)
+        if object_name is None:
+            object_name = '{}Action{}'.format(
+                type(self).__name__, len(self.actions))
+        action.setObjectName(object_name)
         action.triggered.connect(callback)
         action.setEnabled(enabled_flag)
 
@@ -182,7 +191,8 @@ class NDVIandEVIindexCalculator:
             icon_path,
             text=self.tr(u'NDVI and EVI index calculator'),
             callback=self.run,
-            parent=self.iface.mainWindow())
+            parent=self.iface.mainWindow(),
+            object_name='ndviAndEviIndexCalculatorAction')
 
         # will be set False in run()
         self.first_start = True
