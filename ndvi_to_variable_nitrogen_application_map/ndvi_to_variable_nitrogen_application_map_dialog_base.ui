@@ -873,7 +873,7 @@ selection-color: rgb(0, 0, 0);</string>
 selection-color: rgb(0, 0, 0);</string>
        </property>
        <property name="sizeAdjustPolicy">
-        <enum>QComboBox::AdjustToMinimumContentsLength</enum>
+        <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
        </property>
       </widget>
      </item>

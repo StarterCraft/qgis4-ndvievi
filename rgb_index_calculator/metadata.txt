@@ -4,7 +4,9 @@
 
 [general]
 name=RGB Index Calculator
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.8
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=This plugin is used for calculaitng image (raster) index values based on RGB images. The index calculation formulas are based on "NDVI Estimation Througout the Whole Growth Period of Multi-Crops Using RGB Images and Deep Learning" publication by Wang et al. 2025.
 version=0.3
 author=Emir Memic

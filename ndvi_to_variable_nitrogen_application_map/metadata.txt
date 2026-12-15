@@ -5,6 +5,8 @@
 [general]
 name=NDVI to Variable Nitrogen Application Map
 qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=This plugin was developed for producing variable nitrogen application maps based on index (e.g. NDVI, EVI) values.
 version=0.9
 author=Emir Memic

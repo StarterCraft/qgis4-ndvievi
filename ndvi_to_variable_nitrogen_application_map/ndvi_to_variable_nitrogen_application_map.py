@@ -37,8 +37,9 @@ from qgis.analysis import QgsZonalStatistics
 from qgis.core import *
 from qgis.utils import *
 import processing
-from PyQt5.QtGui import QFont, QColor
+from qgis.PyQt.QtGui import QFont, QColor
 from qgis.PyQt import *
+from qgis.PyQt import QtGui
 from qgis.PyQt.QtWidgets import QMessageBox
 
 import matplotlib.pyplot as plt
@@ -52,12 +53,13 @@ from itertools import islice
 import numpy as np
 import re
 
-from PyQt5.QtCore import *
-from PyQt5.QtGui import *
-from PyQt5.QtWidgets import *
+from qgis.PyQt.QtCore import *
+from qgis.PyQt.QtGui import *
+from qgis.PyQt.QtWidgets import *
 
 #from random import randrange
-from scipy.stats import norm, linregress , stats 
+from scipy.stats import norm, linregress
+from scipy import stats
 import statistics
 
 
@@ -79,7 +81,7 @@ class NDVItoVariableNitrogenApplicationMap:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
+        locale = (QSettings().value('locale/userLocale') or 'en')[0:2]
         locale_path = os.path.join(
             self.plugin_dir,
             'i18n',
@@ -317,7 +319,7 @@ class NDVItoVariableNitrogenApplicationMap:
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and

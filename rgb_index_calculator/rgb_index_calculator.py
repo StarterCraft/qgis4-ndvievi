@@ -58,7 +58,7 @@ class RGBIndexCalculator:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
+        locale = (QSettings().value('locale/userLocale') or 'en')[0:2]
         locale_path = os.path.join(
             self.plugin_dir,
             'i18n',
@@ -221,7 +221,7 @@ class RGBIndexCalculator:
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and
@@ -245,10 +245,10 @@ class RGBIndexCalculator:
         print ('mePath', mePath)
 
         try:
-            os.mkdir(mePath + '\ProcessedOutputs')
+            os.mkdir(os.path.join(mePath, 'ProcessedOutputs'))
         except:
             print ('dir exist')
-        setPathMe = mePath + '\ProcessedOutputs'
+        setPathMe = os.path.join(mePath, 'ProcessedOutputs')
         print ('setPathMe input image', setPathMe) 
         
         if self.dlg.checkBox.isChecked():
@@ -276,7 +276,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/VARI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras2@2" -  "ras1@1") / ("ras1@1" + "ras2@2" - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras2@2" -  "ras1@1") / ("ras1@1" + "ras2@2" - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _VARI')
             iface.addRasterLayer(output)   
@@ -314,7 +314,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/GLI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '((2 * "ras2@2") -  "ras1@1" - "ras3@3") / ((2 * "ras2@2") +  "ras1@1" + "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '((2 * "ras2@2") -  "ras1@1" - "ras3@3") / ((2 * "ras2@2") +  "ras1@1" + "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _GLI')
             iface.addRasterLayer(output) 
@@ -352,7 +352,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/NGRDI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras2@2" -  "ras1@1") / ("ras2@2" +  "ras1@1")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras2@2" -  "ras1@1") / ("ras2@2" +  "ras1@1")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _NGRDI')
             iface.addRasterLayer(output) 
@@ -390,7 +390,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/NGBDI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras2@2" -  "ras3@3") / ("ras2@2" +  "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras2@2" -  "ras3@3") / ("ras2@2" +  "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _NGBDI')
             iface.addRasterLayer(output) 
@@ -428,7 +428,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/INT_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras1@1" +  "ras2@2" +  "ras3@3")/3', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras1@1" +  "ras2@2" +  "ras3@3")/3', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _INT')
             iface.addRasterLayer(output) 
@@ -466,7 +466,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/IKAW_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras1@1" -  "ras3@3") / ("ras1@1" +  "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras1@1" -  "ras3@3") / ("ras1@1" +  "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _IKAW')
             iface.addRasterLayer(output) 
@@ -505,7 +505,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/MGRVI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '(("ras2@2"*"ras2@2") -  ("ras1@1"*"ras1@1")) / (("ras2@2"*"ras2@2") +  ("ras1@1"*"ras1@1"))', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '(("ras2@2"*"ras2@2") -  ("ras1@1"*"ras1@1")) / (("ras2@2"*"ras2@2") +  ("ras1@1"*"ras1@1"))', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _MGRVI')
             iface.addRasterLayer(output) 
@@ -544,7 +544,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/RGBVI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '(("ras2@2"*"ras2@2") -  ("ras3@3" * "ras1@1")) / (("ras2@2"*"ras2@2") +  ("ras3@3" * "ras1@1"))', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '(("ras2@2"*"ras2@2") -  ("ras3@3" * "ras1@1")) / (("ras2@2"*"ras2@2") +  ("ras3@3" * "ras1@1"))', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _RGBVI')
             iface.addRasterLayer(output) 
@@ -583,7 +583,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/RGRI_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '("ras1@1") / ("ras2@2")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '("ras1@1") / ("ras2@2")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _RGRI')
             iface.addRasterLayer(output) 
@@ -622,7 +622,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/EXG_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '((2 * "ras2@2") -  "ras1@1" - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '((2 * "ras2@2") -  "ras1@1" - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _EXG')
             iface.addRasterLayer(output) 
@@ -661,7 +661,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/ExR_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '((1.4 * "ras1@1") - "ras2@2")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '((1.4 * "ras1@1") - "ras2@2")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _ExR')
             iface.addRasterLayer(output) 
@@ -700,7 +700,7 @@ class RGBIndexCalculator:
             entries.append( ras3 )
             
             output = setPathMe + '/ExGR_{}.tif'.format(selectedLayer)
-            calc = QgsRasterCalculator( '((3 * "ras2@2") - (2.4 * "ras2@2") - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries )
+            calc = QgsRasterCalculator( '((3 * "ras2@2") - (2.4 * "ras2@2") - "ras3@3")', output, 'GTiff', lyr.extent(), lyr.width(), lyr.height(), entries, QgsProject.instance().transformContext())
             calc.processCalculation() 
             print ('finished _ExGR')
             iface.addRasterLayer(output) 
